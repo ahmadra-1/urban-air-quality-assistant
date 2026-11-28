@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <title>Urban Air Quality Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">◉</span><span>Air<span class="brand-accent">Wise</span><small>URBAN AIR QUALITY ASSISTANT</small></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span class="live-label">Live data</span><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">☾</button></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">BREATHE SMARTER. LIVE BETTER.</p><h1>Understand the air<br><span>around you.</span></h1>
+      <p class="hero-copy">Check real-time air quality, explore pollution levels, and get practical health guidance for your city.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-one"></div><div class="hill hill-two"></div><div class="city">▥　▤　▥　▦</div></div>
+    </section>
+
+    <section class="search-panel">
+      <div class="search-label"><span>⌖</span><div><strong>Check your city</strong><small>Search a city to see its air quality</small></div></div>
+      <form id="searchForm"><input id="cityInput" type="search" value="Lucknow" placeholder="Enter city name..." aria-label="City name"><button type="submit">Search <span>→</span></button></form>
+    </section>
+
+    <div id="status" class="status" role="status">Loading air quality data for Lucknow…</div>
+
+    <section class="section-heading"><div><p class="eyebrow">CURRENT CONDITIONS</p><h2>Air quality overview</h2></div><button id="refreshBtn" class="refresh-btn">↻ Refresh</button></section>
+    <section class="overview-grid">
+      <article class="card aqi-card">
+        <div class="card-top"><span>Air Quality Index</span><span class="pill" id="aqiPill">Loading</span></div>
+        <div class="aqi-main"><div class="aqi-number" id="aqiValue">--</div><div><strong id="aqiLabel">Fetching data</strong><p id="aqiMessage">Please wait…</p></div></div>
+        <div class="meter"><div id="meterFill"></div></div>
+        <div class="meter-labels"><span>Good</span><span>Moderate</span><span>Poor</span><span>Severe</span></div>
+        <small class="muted">European AQI (EAQI), based on the latest available hourly reading.</small>
+      </article>
+      <article class="card location-card"><div class="card-top"><span>Selected location</span><span class="location-icon">⌖</span></div><h3 id="cityName">Lucknow</h3><p id="coordinates" class="muted">Getting coordinates…</p><div class="location-foot"><span class="live-dot"></span><span id="updatedAt">Waiting for update</span></div></article>
+    </section>
+
+    <section class="section-heading compact"><div><p class="eyebrow">POLLUTANT BREAKDOWN</p><h2>What’s in the air?</h2></div><span class="unit-note">Concentration: μg/m³ unless noted</span></section>
+    <section class="pollutant-grid">
+      <article class="card pollutant"><span class="poll-icon">◌</span><span class="poll-name">PM2.5</span><strong id="pm25">--</strong><small>Fine particles</small></article>
+      <article class="card pollutant"><span class="poll-icon">◍</span><span class="poll-name">PM10</span><strong id="pm10">--</strong><small>Coarse particles</small></article>
+      <article class="card pollutant"><span class="poll-icon">♧</span><span class="poll-name">Carbon monoxide</span><strong id="co">--</strong><small>CO · μg/m³</small></article>
+      <article class="card pollutant"><span class="poll-icon">◇</span><span class="poll-name">Nitrogen dioxide</span><strong id="no2">--</strong><small>NO₂ · μg/m³</small></article>
+      <article class="card pollutant"><span class="poll-icon">☼</span><span class="poll-name">Ozone</span><strong id="o3">--</strong><small>O₃ · μg/m³</small></article>
+      <article class="card pollutant"><span class="poll-icon">✧</span><span class="poll-name">Sulphur dioxide</span><strong id="so2">--</strong><small>SO₂ · μg/m³</small></article>
+    </section>
+
+    <section class="section-heading compact"><div><p class="eyebrow">PLAN AHEAD</p><h2>Next 24 hours</h2></div></section>
+    <section class="card chart-card"><div class="chart-heading"><div><strong>Hourly air quality forecast</strong><small>European AQI · forecast data</small></div><span class="chart-tag">24H</span></div><div class="chart-wrap"><canvas id="forecastChart" aria-label="24 hour air quality forecast chart"></canvas></div></section>
+
+    <section class="section-heading compact"><div><p class="eyebrow">PERSONAL GUIDANCE</p><h2>Health assistant</h2></div></section>
+    <section class="card advice-card"><div class="advice-icon">✚</div><div><strong id="adviceTitle">Your daily air quality advice</strong><p id="adviceText">Air quality guidance will appear here after data loads.</p><small class="muted">General information only; follow local public-health advisories.</small></div></section>
+
+    <section class="info-grid"><article class="card info-card"><span class="info-icon">ⓘ</span><div><strong>What is AQI?</strong><p>AQI is an index used to communicate how clean or polluted the air is and what associated health effects might be a concern.</p></div></article><article class="card info-card"><span class="info-icon">⌁</span><div><strong>Data source</strong><p>Air-quality readings and forecasts are provided by Open-Meteo. Availability and update frequency can vary by location.</p></div></article></section>
+  </main>
+  <footer><strong>AirWise</strong> · Urban Air Quality Assistant <span>Built for a cleaner, healthier city.</span><small>Data: Open-Meteo Air Quality API · This project is an educational prototype.</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
